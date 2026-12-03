@@ -1,0 +1,22 @@
+{
+  "name": "دفتر التدوين التفاعلي - 30 يوماً",
+  "short_name": "دفتر التدوين",
+  "start_url": "./journal30.html",
+  "display": "standalone",
+  "background_color": "#F5F3FF",
+  "theme_color": "#6D28D9",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%236D28D9'/><text x='50' y='67' font-size='55' text-anchor='middle'>📔</text></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%236D28D9'/><text x='50' y='67' font-size='55' text-anchor='middle'>📔</text></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}
