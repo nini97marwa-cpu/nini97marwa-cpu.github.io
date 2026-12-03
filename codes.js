@@ -1,5 +1,5 @@
 window.RAFIQATI_CODES = {
-  "MARWA27": "مروة",
-  "TEST27": "أختي"
+  "fifi27": "فيفي",
+  "fifi27": "فيفي"
 };
   
