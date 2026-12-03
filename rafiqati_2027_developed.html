@@ -2,7 +2,9 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#BE185D"><title>رفيقتي | بلانر 2027</title>
+<meta name="theme-color" content="#BE185D"><link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>رفيقتي | بلانر 2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--primary:#BE185D;--bg:#FFF1F2;--card:#fff;--ink:#42202f;--muted:#946779;--line:#f2cbd8;--soft:#ffe0eb;--shadow:0 8px 25px #7d254014}
@@ -73,8 +75,20 @@
  </section>
 <section id="religion" class="page"><h1>ديني 🤍</h1><div class="card"><h2>🕌 صلواتي الخمس</h2><p class="small-note">علّمي الصلاة عند أدائها، ثم حددي إذا كانت في وقتها أو متأخرة.</p><div id="religionChecks"></div><label class="field">ملاحظة أو دعاء<textarea id="dua" placeholder="يا رب..."></textarea></label></div></section>
 <section id="todo" class="page"><h1>تودو ليست 📝</h1><div class="card"><h2>كل ما أريد إنجازه</h2><div id="generalTasks" class="list"></div><button class="btn light small" onclick="addGeneralTask()">＋ أضيفي مهمة</button></div></section>
-<section id="settings" class="page"><h1>الإعدادات ⚙️</h1><div class="card"><h2>🎨 ثيم البلانر</h2><div class="theme-options"><button data-theme="pastel" onclick="setTheme('pastel')">🌸 باستيل</button><button data-theme="night" onclick="setTheme('night')">🌙 فخامة ليلية</button><button data-theme="boho" onclick="setTheme('boho')">🍂 بوهو دافئ</button></div><p class="small-note">الثيم العام يغيّر ألوان الواجهة، ولكل شهر ألوانه الخاصة التي تبقى ثابتة.</p></div><div class="card"><h2>💾 كيفاش نحافظ على بياناتي؟</h2><div class="settings-tip">كل ما تكتبيه يتحفظ تلقائيًا على نفس الهاتف والمتصفح. ما تمسحيش بيانات المتصفح ولا تحذفي بيانات التطبيق حتى ما تفقديش البلانر. تغيير الهاتف أو المتصفح يعني أن البيانات القديمة ما تنتقلش تلقائيًا.</div><p class="small-note">تقدري ترجعي للصفحة الرئيسية من رمز 🏡 في الشريط السفلي، وتبدلي الثيم العام في أي وقت.</p><button class="btn ghost" onclick="if(confirm('هل تريدين فعلًا مسح جميع بيانات رفيقتي من هذا الجهاز؟ هذا الإجراء لا يمكن التراجع عنه.')){localStorage.removeItem(KEY);location.reload()}">إعادة ضبط البلانر ومسح بياناته</button></div></section>
-</main></div>
+<section id="settings" class="page"><h1>الإعدادات ⚙️</h1><div class="card"><h2>🎨 ثيم البلانر</h2><div class="theme-options"><button data-theme="pastel" onclick="setTheme('pastel')">🌸 باستيل</button><button data-theme="night" onclick="setTheme('night')">🌙 فخامة ليلية</button><button data-theme="boho" onclick="setTheme('boho')">🍂 بوهو دافئ</button></div><p class="small-note">الثيم العام يغيّر ألوان الواجهة، ولكل شهر ألوانه الخاصة التي تبقى ثابتة.</p></div><<div class="card">
+  <h2>💾 النسخ الاحتياطي وتثبيت التطبيق</h2>
+  <div class="settings-tip">
+    احفظي نسخة احتياطية دورياً حتى لا تضيع بياناتك.
+  </div>
+  <div class="grid" style="margin-top:12px">
+    <button class="btn" onclick="exportBackup()">📤 تصدير نسخة احتياطية (JSON)</button>
+    <button class="btn light" onclick="document.getElementById('importFile').click()">📥 استرجاع</button>
+    <button class="btn ghost" onclick="downloadStandaloneHTML()">📄 تنزيل HTML</button>
+    <button class="btn light" id="installPwaBtn" onclick="installPWA()">📲 تثبيت كتطبيق</button>
+  </div>
+</div></section></main></div>
+ 
+ 
 <footer class="bottom"><nav class="nav" id="nav"></nav></footer>
 <script>
 'use strict';
@@ -155,5 +169,69 @@ function renderTodo(){let el=document.getElementById('generalTasks');el.innerHTM
 function addGeneralTask(){db.todo.push({text:'',done:false});save();renderTodo()}
 function setTheme(t){db.theme=t;applyTheme();save()}
 function applyTheme(){let s=document.documentElement.style,sets={pastel:['#BE185D','#FFF1F2','#ffffff','#42202f','#946779','#ffe0eb','#f2cbd8'],night:['#d6b56d','#17151d','#26232e','#f5e9d0','#b8a9c8','#393141','#51465c'],boho:['#98613f','#f6eee3','#fffaf3','#49372b','#94745d','#ead9c5','#dfc8ae']}[db.theme]||[];['--primary','--bg','--card','--ink','--muted','--soft','--line'].forEach((k,i)=>s.setProperty(k,sets[i]));document.querySelectorAll('[data-theme]').forEach(b=>b.classList.toggle('selected',b.dataset.theme===db.theme))}
-buildNav();applyTheme();renderYear();renderCalendar();renderHealth();renderReligion();renderTodo();go('year');
+buildNav();applyTheme();renderYear();renderCalendar();renderHealth();renderReligion();renderTodo();go('year');const inp = document.createElement('input');
+inp.type = 'file';
+inp.id = 'importFile';
+inp.accept = '.json';
+inp.style.display = 'none';
+inp.onchange = importBackup;
+document.body.appendChild(inp);
+
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+});
+
+function installPWA() {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(() => { deferredPrompt = null; });
+  } else {
+    alert('لتثبيت «رفيقتي» كتطبيق:\n• أندرويد (Chrome): اضغطي على ⋮ ثم "الإضافة إلى الشاشة الرئيسية".\n• آيفون (Safari): اضغطي على زر المشاركة ثم "إضافة إلى الصفحة الرئيسية".');
+  }
+}
+
+function exportBackup() {
+  const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `rafiqati-backup-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+}
+
+function importBackup(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(reader.result);
+      if (data && typeof data === 'object') {
+        db = Object.assign(blank(), data);
+        save();
+        location.reload();
+      }
+    } catch (err) {
+      alert('ملف النسخة الاحتياطية غير صالح.');
+    }
+  };
+  reader.readAsText(file);
+}
+
+function downloadStandaloneHTML() {
+  const clone = document.documentElement.cloneNode(true);
+  clone.querySelectorAll('link[rel="manifest"], link[rel="apple-touch-icon"]').forEach(el => el.remove());
+  const htmlContent = '<!doctype html>\n' + clone.outerHTML;
+  const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'rafiqati_planner_offline.html';
+  a.click();
+}
+
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+ }
+ 
 </script></body></html>
