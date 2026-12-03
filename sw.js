@@ -1,7 +1,9 @@
-const CACHE_NAME = 'rafiqati-2027-v1';
+const CACHE_NAME = 'rafiqati-apps-v2';
 const ASSETS = [
   './rafiqati_2027_developed.html',
-  './manifest.json'
+  './manifest.json',
+  './journal30.html',
+  './manifest-journal.json'
 ];
 
 self.addEventListener('install', (e) => {
@@ -29,7 +31,8 @@ self.addEventListener('fetch', (e) => {
           caches.open(CACHE_NAME).then((cache) => cache.put(e.request, clone));
         }
         return res;
-      }).catch(() => caches.match('./rafiqati_2027_developed.html'));
+      }).catch(() => caches.match(e.request.url.includes('journal30') ? './journal30.html' : './rafiqati_2027_developed.html'));
     })
   );
 });
+  
