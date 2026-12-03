@@ -1,0 +1,22 @@
+{
+  "name": "رفيقتي | بلانر 2027",
+  "short_name": "رفيقتي",
+  "start_url": "./rafiqati_2027_developed.html",
+  "display": "standalone",
+  "background_color": "#FFF1F2",
+  "theme_color": "#BE185D",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23BE185D'/><text x='50' y='67' font-size='55' text-anchor='middle'>🪷</text></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23BE185D'/><text x='50' y='67' font-size='55' text-anchor='middle'>🪷</text></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}
