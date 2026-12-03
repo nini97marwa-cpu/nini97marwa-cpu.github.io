@@ -233,5 +233,51 @@ function downloadStandaloneHTML() {
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
  }
- 
+ (function() {
+  const ACT_KEY = 'rafiqati_activated_user';
+  function setCustomOwner(name) {
+    document.querySelectorAll('.year-heading, .brand').forEach(el => {
+      el.textContent = name + ' 🪷';
+    });
+    document.title = name + ' 🪷 | بلانر 2027';
+  }
+
+  const savedUser = localStorage.getItem(ACT_KEY);
+  if (savedUser) {
+    setCustomOwner(savedUser);
+    return;
+  }
+
+  const overlay = document.createElement('div');
+  overlay.id = 'lockScreen';
+  overlay.style.cssText = 'position:fixed;inset:0;background:rgba(255,241,242,0.97);backdrop-filter:blur(8px);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;';
+  overlay.innerHTML = `
+    <div style="background:#fff;border:1px solid #f2cbd8;border-radius:24px;padding:28px 22px;max-width:380px;width:100%;box-shadow:0 15px 35px rgba(190,24,93,0.12);">
+      <div style="font-size:42px;margin-bottom:8px;">🪷</div>
+      <h2 style="margin:0 0 8px;color:#BE185D;font-size:22px;">أهلاً بكِ في بلانركِ الخاص</h2>
+      <p style="color:#946779;font-size:14px;margin:0 0 18px;line-height:1.6;">أدخلي كود التفعيل الخاص بكِ لتخصيص البلانر باسمكِ وفتحه للأبد:</p>
+      <input id="actCodeInput" type="text" placeholder="أدخلي الكود هنا..." style="width:100%;padding:12px;border:1.5px solid #f2cbd8;border-radius:12px;text-align:center;font-weight:700;font-size:16px;margin-bottom:12px;outline-color:#BE185D;text-transform:uppercase;">
+      <button id="actSubmitBtn" class="btn" style="width:100%;padding:12px;font-size:16px;border-radius:12px;">تفعيل وفتح البلانر ✨</button>
+      <p id="actError" style="color:#b42318;font-size:13px;margin:10px 0 0;display:none;">الكود غير صحيح أو انتهت صلاحيته.</p>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+
+  const sc = document.createElement('script');
+  sc.src = 'codes.js?v=' + Date.now();
+  document.body.appendChild(sc);
+
+  document.getElementById('actSubmitBtn').onclick = () => {
+    const val = document.getElementById('actCodeInput').value.trim().toUpperCase();
+    const list = window.RAFIQATI_CODES || {};
+    if (list[val]) {
+      localStorage.setItem(ACT_KEY, list[val]);
+      setCustomOwner(list[val]);
+      overlay.remove();
+    } else {
+      document.getElementById('actError').style.display = 'block';
+    }
+  };
+})();
+
 </script></body></html>
