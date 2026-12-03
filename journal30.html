@@ -6,7 +6,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#F5F3FF">
-<title>دفتر التدوين التفاعلي - 30 يوماً</title>
+<title>دفتر التدوين التفاعلي - 30 يوماً</title><link rel="manifest" href="manifest-journal.json">
+  
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -106,7 +107,10 @@ document.getElementById('exportBtn').onclick=()=>{const payload={app:'دفتر �
 document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
 document.getElementById('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const parsed=JSON.parse(await f.text());if(!parsed||typeof parsed!=='object'||!parsed.answers||typeof parsed.answers!=='object')throw Error('invalid');const answers={};for(let i=1;i<=30;i++){const a=parsed.answers[i];answers[i]=Array.isArray(a)?[0,1,2].map(j=>typeof a[j]==='string'?a[j]:''):['','','']}data={version:1,theme:['lavender','mint','midnight'].includes(parsed.theme)?parsed.theme:'lavender',answers};persist();applyTheme(data.theme);renderCalendar();if(activeView==='day')renderDay();showToast('تم استرجاع تدويناتكِ بنجاح ✨')}catch(err){alert('تعذر قراءة الملف. تأكدي أنه ملف JSON صادر من هذا الدفتر.')}e.target.value=''};
 document.getElementById('downloadBtn').onclick=()=>{const source='<!DOCTYPE html>\\n'+document.documentElement.outerHTML;download('دفتر-التدوين-التفاعلي-30-يوماً.html',source,'text/html;charset=utf-8');showToast('تم تنزيل نسخة الدفتر')};
-applyTheme(data.theme);renderCalendar();
+applyTheme(data.theme);renderCalendar();if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+  
 </script>
 </body>
 </html>
