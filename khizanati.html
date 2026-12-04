@@ -202,5 +202,16 @@ document.getElementById('settingsBtn').onclick=()=>go('#settings');
 applyTheme();route();
 })();
 </script>
+ <script>
+  if ('serviceWorker' in navigator) {
+    const swCode = `
+      self.addEventListener('install', e => self.skipWaiting());
+      self.addEventListener('fetch', e => e.respondWith(fetch(e.request).catch(() => caches.match(e.request))));
+    `;
+    const blob = new Blob([swCode], { type: 'application/javascript' });
+    navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(() => {});
+  }
+ </script>
+ 
 </body>
 </html>
