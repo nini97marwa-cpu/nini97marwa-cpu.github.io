@@ -1,0 +1,15 @@
+{
+  "name": "خزانتي ✨",
+  "short_name": "خزانتي",
+  "start_url": "./khizanati.html",
+  "display": "standalone",
+  "background_color": "#FFF7ED",
+  "theme_color": "#FFF7ED",
+  "icons": [
+    {
+      "src": "./khizanati-icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
